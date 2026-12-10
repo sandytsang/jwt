@@ -7,6 +7,9 @@ A lightweight, dependency-free JWT inspector for GitHub Pages, inspired by tools
 ## Features
 
 - Decode JWT headers and payloads, including Unicode claims.
+- Explain common header parameters and claims, including documented Microsoft Entra claims, and show unknown fields without guessing their meaning.
+- Explain individual Microsoft Entra authentication method (`amr`) values when present.
+- Highlight Microsoft Graph audience identifiers and explain claimed scopes and roles, without validating access.
 - Accept raw JWTs or an `Authorization` header's `Bearer <token>` value.
 - Read issued-at, not-before, and expiration claims as UTC dates.
 - Copy formatted JSON, load an unsigned example, or clear the token.

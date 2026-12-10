@@ -21,7 +21,7 @@
       <section class="intro">
         <p class="eyebrow">A LITTLE CLARITY FOR YOUR TOKENS</p>
         <h1>What's in your <span>JWT?</span></h1>
-        <p class="subtitle">Paste a JSON Web Token. Read the header and claims.<br>Everything stays right here, in your browser.</p>
+        <p class="subtitle">Paste a JSON Web Token. Understand its header and claims.<br>Everything stays right here, in your browser.</p>
       </section>
 
       <section class="workspace" aria-label="JWT decoder">
@@ -40,8 +40,20 @@
         <div class="output-column">
           <div class="output-title"><h2><span class="step">02</span> Decoded</h2><span id="decode-status" role="status" aria-live="polite">Waiting for a token</span></div>
           <p id="decode-error" class="error" role="alert" hidden></p>
-          <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">{ }</span><h3>Less mystery. More meaning.</h3><p>Your decoded header and payload will appear here.</p></div>
+          <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">{ }</span><h3>Less mystery. More meaning.</h3><p>An explanation of your token and its decoded header and payload will appear here.</p></div>
           <div id="decoded" hidden>
+            <section class="panel explanation-panel" aria-labelledby="explanation-title">
+              <h3 id="explanation-title">UNDERSTANDING YOUR TOKEN</h3>
+              <p>These are the token's own claims, not verified facts. Only the intended application can validate and interpret them.</p>
+              <h4>Microsoft Graph context</h4>
+              <ul id="graph-context"></ul>
+              <p>Permissions depend on the target API and context. <a href="https://learn.microsoft.com/en-us/graph/permissions-reference" target="_blank" rel="noopener noreferrer">Microsoft Graph permissions reference ↗</a></p>
+              <p>Explanations follow Microsoft's claims documentation, which targets tokens for registered APIs. Tokens for Microsoft-owned APIs such as Graph can include undocumented claims, which are labeled. <a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference" target="_blank" rel="noopener noreferrer">Microsoft claims reference ↗</a></p>
+              <h4>Header parameters</h4>
+              <dl id="header-explanations"></dl>
+              <h4>Payload claims</h4>
+              <dl id="payload-explanations"></dl>
+            </section>
             <section class="panel result-panel header-result" aria-labelledby="header-title">
               <div class="result-heading"><h3 id="header-title">HEADER <span>Algorithm &amp; token type</span></h3><button class="copy-button" data-copy="header" type="button">Copy</button></div>
               <pre><code id="header-json"></code></pre>

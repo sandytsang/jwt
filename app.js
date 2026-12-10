@@ -1,4 +1,4 @@
-import { decodeToken, describeTimestamp } from "./jwt.js";
+import { decodeToken, describeGraphContext, describeTimestamp, explainFields } from "./jwt.js";
 
 const tokenInput = document.querySelector("#token");
 const decoded = document.querySelector("#decoded");
@@ -12,12 +12,39 @@ const outputs = {
 };
 let copyMessageTimer;
 
+function renderExplanations(container, fields, section) {
+  container.replaceChildren();
+  const explanations = explainFields(fields, section);
+  if (!explanations.length) {
+    const term = document.createElement("dt");
+    term.textContent = "No fields";
+    const description = document.createElement("dd");
+    description.textContent = "None present.";
+    container.append(term, description);
+    return;
+  }
+  for (const { name, value, meaning } of explanations) {
+    const term = document.createElement("dt");
+    term.textContent = name;
+    const description = document.createElement("dd");
+    const fieldValue = document.createElement("code");
+    fieldValue.textContent = value;
+    const fieldMeaning = document.createElement("p");
+    fieldMeaning.textContent = meaning;
+    description.append(fieldValue, fieldMeaning);
+    container.append(term, description);
+  }
+}
+
 function render() {
   errorOutput.hidden = true;
   errorOutput.textContent = "";
   decoded.hidden = true;
   outputs.header.textContent = "";
   outputs.payload.textContent = "";
+  document.querySelector("#graph-context").replaceChildren();
+  document.querySelector("#header-explanations").replaceChildren();
+  document.querySelector("#payload-explanations").replaceChildren();
   document.querySelector("#time-claims").replaceChildren();
   copyStatus.textContent = "";
   emptyState.hidden = Boolean(tokenInput.value.trim());
@@ -41,6 +68,14 @@ function render() {
 
   outputs.header.textContent = JSON.stringify(result.header, null, 2);
   outputs.payload.textContent = JSON.stringify(result.payload, null, 2);
+  const graphContext = document.querySelector("#graph-context");
+  for (const detail of describeGraphContext(result.payload)) {
+    const item = document.createElement("li");
+    item.textContent = detail;
+    graphContext.append(item);
+  }
+  renderExplanations(document.querySelector("#header-explanations"), result.header, "header");
+  renderExplanations(document.querySelector("#payload-explanations"), result.payload, "payload");
   document.querySelector("#algorithm").textContent = typeof result.header.alg === "string" ? result.header.alg : "Not specified";
   document.querySelector("#signature-description").textContent = result.signature
     ? "Signature present, but not verified. Decoding does not confirm the sender or the integrity of this token."

@@ -2,6 +2,8 @@
 
 A lightweight, dependency-free JWT inspector for GitHub Pages, inspired by tools such as jwt.ms and jwt.io.
 
+**Try it online:** [https://sandytsang.github.io/jwt](https://sandytsang.github.io/jwt)
+
 ## Features
 
 - Decode JWT headers and payloads, including Unicode claims.

@@ -41,6 +41,6 @@ No dependency installation or build step is required.
 
 The workflow tests the decoder, packages only the five public site files, and deploys them. The expected project URL for this repository is:
 
-`https://sandytsang.github.io/jwt-decode/`
+`https://sandytsang.github.io/jwt`
 
 If your default branch is not `main`, update the workflow's branch filter.

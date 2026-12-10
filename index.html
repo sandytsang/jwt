@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Decode JWT headers and claims locally in your browser. No uploads, tracking, or token storage.">
+    <meta name="color-scheme" content="light dark">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>JWT Decode - Inspect your token</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="JWT Decode home"><span class="brand-icon" aria-hidden="true">{ }</span> JWT<span class="brand-light">Decode</span></a>
+      <span class="privacy-badge"><span aria-hidden="true" class="status-dot"></span> Local only. Always.</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A LITTLE CLARITY FOR YOUR TOKENS</p>
+        <h1>What's in your <span>JWT?</span></h1>
+        <p class="subtitle">Paste a JSON Web Token. Read the header and claims.<br>Everything stays right here, in your browser.</p>
+      </section>
+
+      <section class="workspace" aria-label="JWT decoder">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div><h2><span class="step">01</span> Encoded token</h2><p>The compact token, straight from your app.</p></div>
+            <button id="clear" class="text-button" type="button">Clear</button>
+          </div>
+          <label class="sr-only" for="token">JSON Web Token</label>
+          <textarea id="token" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="input-help decode-status" placeholder="Paste your JWT here…"></textarea>
+          <div class="input-footer"><span id="input-help">Supports JWTs and Bearer tokens</span><button id="example" class="text-button" type="button">Try an example <span aria-hidden="true">↗</span></button></div>
+          <div class="token-key" aria-hidden="true"><span class="header-key">Header</span><span class="payload-key">Payload</span><span class="signature-key">Signature</span></div>
+          <div class="privacy-note"><span class="note-icon" aria-hidden="true">◎</span><div><strong>Your token is your business.</strong><p>No server requests. No analytics. No token storage. Decoding happens entirely on your device.</p></div></div>
+        </div>
+
+        <div class="output-column">
+          <div class="output-title"><h2><span class="step">02</span> Decoded</h2><span id="decode-status" role="status" aria-live="polite">Waiting for a token</span></div>
+          <p id="decode-error" class="error" role="alert" hidden></p>
+          <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">{ }</span><h3>Less mystery. More meaning.</h3><p>Your decoded header and payload will appear here.</p></div>
+          <div id="decoded" hidden>
+            <section class="panel result-panel header-result" aria-labelledby="header-title">
+              <div class="result-heading"><h3 id="header-title">HEADER <span>Algorithm &amp; token type</span></h3><button class="copy-button" data-copy="header" type="button">Copy</button></div>
+              <pre><code id="header-json"></code></pre>
+            </section>
+            <section class="panel result-panel payload-result" aria-labelledby="payload-title">
+              <div class="result-heading"><h3 id="payload-title">PAYLOAD <span>Data &amp; claims</span></h3><button class="copy-button" data-copy="payload" type="button">Copy</button></div>
+              <pre><code id="payload-json"></code></pre>
+            </section>
+            <section id="time-section" class="panel time-panel" aria-labelledby="time-title" hidden>
+              <h3 id="time-title">TOKEN TIMELINE</h3>
+              <dl id="time-claims"></dl>
+            </section>
+            <section class="panel signature-panel" aria-labelledby="signature-title"><h3 id="signature-title">SIGNATURE <span id="algorithm"></span></h3><p id="signature-description"></p></section>
+          </div>
+        </div>
+      </section>
+
+      <aside class="validation-note"><strong>Decoded does not mean verified.</strong> This tool reads tokens; it does not verify signatures or establish trust. Always validate tokens in your application.</aside>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    </main>
+    <footer><span>Built for a clearer view.</span><span>JWT = JSON Web Token <span aria-hidden="true">/</span> <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener noreferrer">Read the spec ↗</a></span></footer>
+  </body>
+</html>

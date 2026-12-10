@@ -21,7 +21,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #30966a; outline-offs
 [hidden] { display: none !important; }
 .site-header { max-width: 1440px; margin: auto; padding: 28px 5%; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .brand { display: flex; gap: 5px; align-items: center; font-size: 21px; font-weight: 750; text-decoration: none; letter-spacing: -.7px; }
-.brand-light { font-weight: 450; }
 .brand-icon { display: inline-grid; place-items: center; background: #e5eee7; color: var(--green); width: 36px; height: 36px; border-radius: 10px; font: bold 16px monospace; margin-right: 7px; }
 .privacy-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .status-dot { width: 6px; height: 6px; background: #35865e; border-radius: 50%; }

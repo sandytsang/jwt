@@ -1,4 +1,4 @@
-# JWT Decode
+# JWT
 
 A lightweight, dependency-free JWT inspector for GitHub Pages, inspired by tools such as jwt.ms and jwt.io.
 
